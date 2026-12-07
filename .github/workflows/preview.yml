@@ -20,11 +20,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout game source
-        uses: actions/checkout@v4
-        with:
-          repository: madcatzy111/arty-world-crime-online
-          ref: art/the-darkside-crime-khaja-bangphil
+      - name: Download game source archive (SHA-256 compatible)
+        run: |
+          curl --fail --location --retry 3 \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/madcatzy111/arty-world-crime-online/tarball/a2054543f7984a8e88eff37817bb34ba3901c45fd3fc3442f592d1427cfa5aae" \
+            -o game-source.tar.gz
+          tar -xzf game-source.tar.gz --strip-components=1
+          test -f package.json
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
